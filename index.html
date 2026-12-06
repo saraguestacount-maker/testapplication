@@ -4,12 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aplikasi Biodata + Ganjil Genap</title>
+  <link rel="icon" href="images.jpg" type="image/png">
+  <link rel="apple-touch-icon" href="images.jpg">
+  
+  <!-- Google Fonts - Elegant -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
   <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: 'Cormorant Garamond', serif;
     }
 
     body {
@@ -19,6 +25,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
+      position: relative;
     }
 
     /* Video Background */
@@ -30,6 +37,8 @@
       height: 100%;
       object-fit: cover;
       z-index: -2;
+      filter: blur(6px);
+      transform: scale(1.08);
     }
 
     .overlay {
@@ -42,55 +51,161 @@
       z-index: -1;
     }
 
-    /* Container utama */
-    .container {
-      width: 90%;
-      max-width: 420px;
-      background: rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(14px);
-      border-radius: 20px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 30px 25px;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    /* Sparkle */
+    .sparkle {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0;
+      box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.8);
+      animation: twinkle 3s infinite ease-in-out;
     }
 
-    h1, h2 {
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(0.3); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* Container - Floating */
+    .container {
+      position: relative;
+      width: 90%;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(18px);
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 40px 32px;
+      box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.4),
+        0 0 40px rgba(103, 232, 249, 0.15);
+      margin-bottom: 70px;
+      z-index: 5;
+      animation: floating 5s ease-in-out infinite;
+    }
+
+    @keyframes floating {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    /* ========== BUNGA ========== */
+    .flower {
+      position: absolute;
+      color: #60a5fa;
+      opacity: 0.95;
+      z-index: 6;
+      filter: drop-shadow(0 0 10px rgba(96, 165, 250, 0.7));
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                  filter 0.3s ease;
+      user-select: none;
+    }
+
+    /* Hover effect - bunga bergerak */
+    .flower:hover {
+      transform: scale(1.35) rotate(18deg) translateY(-8px);
+      filter: drop-shadow(0 0 16px rgba(167, 139, 250, 0.9));
+      color: #c4b5fd;
+    }
+
+    /* Sisi kiri & kanan (yang lama) */
+    .flower.f1 { left: -52px; top: 18%; font-size: 2.6rem; animation: floatFlower 4.5s ease-in-out infinite; }
+    .flower.f2 { left: -48px; top: 48%; font-size: 2.1rem; animation: floatFlower 4.5s ease-in-out infinite 0.7s; }
+    .flower.f3 { left: -42px; top: 75%; font-size: 1.9rem; animation: floatFlower 4.5s ease-in-out infinite 1.4s; }
+    .flower.f4 { right: -52px; top: 22%; font-size: 2.5rem; animation: floatFlower 4.5s ease-in-out infinite 0.4s; }
+    .flower.f5 { right: -48px; top: 52%; font-size: 2.2rem; animation: floatFlower 4.5s ease-in-out infinite 1.1s; }
+    .flower.f6 { right: -42px; top: 78%; font-size: 1.8rem; animation: floatFlower 4.5s ease-in-out infinite 1.8s; }
+    .flower.f7 { left: -30px; top: -20px; font-size: 1.7rem; animation: floatFlower 4.5s ease-in-out infinite 0.9s; }
+    .flower.f8 { right: -30px; top: -18px; font-size: 1.7rem; animation: floatFlower 4.5s ease-in-out infinite 1.6s; }
+
+    /* ===== BUNGA MENGGELANTUNG ATAS ===== */
+    .flower.top1 { top: -28px; left: 12%; font-size: 1.9rem; animation: hangTop 3.8s ease-in-out infinite; }
+    .flower.top2 { top: -32px; left: 28%; font-size: 2.3rem; animation: hangTop 4.2s ease-in-out infinite 0.4s; }
+    .flower.top3 { top: -26px; left: 48%; font-size: 1.8rem; animation: hangTop 3.6s ease-in-out infinite 0.9s; }
+    .flower.top4 { top: -34px; left: 68%; font-size: 2.4rem; animation: hangTop 4.5s ease-in-out infinite 0.2s; }
+    .flower.top5 { top: -28px; left: 85%; font-size: 1.7rem; animation: hangTop 3.9s ease-in-out infinite 1.1s; }
+
+    /* ===== BUNGA MENGGELANTUNG BAWAH ===== */
+    .flower.bot1 { bottom: -30px; left: 10%; font-size: 1.8rem; animation: hangBot 4s ease-in-out infinite; }
+    .flower.bot2 { bottom: -34px; left: 30%; font-size: 2.2rem; animation: hangBot 4.4s ease-in-out infinite 0.5s; }
+    .flower.bot3 { bottom: -28px; left: 52%; font-size: 1.9rem; animation: hangBot 3.7s ease-in-out infinite 1s; }
+    .flower.bot4 { bottom: -36px; left: 72%; font-size: 2.3rem; animation: hangBot 4.6s ease-in-out infinite 0.3s; }
+    .flower.bot5 { bottom: -30px; left: 88%; font-size: 1.7rem; animation: hangBot 4.1s ease-in-out infinite 1.3s; }
+
+    @keyframes floatFlower {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(10deg); }
+    }
+
+    @keyframes hangTop {
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(10px) rotate(8deg); }
+    }
+
+    @keyframes hangBot {
+      0%, 100% { transform: translateY(0) rotate(5deg); }
+      50% { transform: translateY(-12px) rotate(-9deg); }
+    }
+
+    /* ========== TYPOGRAPHY ELEGANT ========== */
+    h1 {
+      font-family: 'Playfair Display', serif;
+      text-align: center;
+      margin-bottom: 28px;
+      font-size: 2.5rem;
+      font-weight: 600;
+      background: linear-gradient(90deg, #a5f3fc, #c4b5fd, #67e8f9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 1.5px;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
       text-align: center;
       margin-bottom: 20px;
       font-weight: 600;
-    }
-
-    h1 { font-size: 1.9rem; }
-    h2 { font-size: 1.5rem; }
-
-    .form-group {
-      margin-bottom: 15px;
+      font-size: 1.6rem;
+      letter-spacing: 0.8px;
     }
 
     label {
       display: block;
-      margin-bottom: 6px;
-      font-size: 0.9rem;
-      opacity: 0.9;
+      margin-bottom: 7px;
+      font-size: 1.05rem;
+      opacity: 0.92;
+      font-weight: 500;
+      letter-spacing: 0.4px;
     }
 
     input {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
+      padding: 13px 16px;
+      border-radius: 12px;
       border: none;
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.16);
       color: white;
-      font-size: 1rem;
+      font-size: 1.1rem;
+      font-family: 'Cormorant Garamond', serif;
       outline: none;
+      transition: 0.25s;
+      letter-spacing: 0.3px;
     }
 
     input::placeholder {
-      color: rgba(255, 255, 255, 0.6);
+      color: rgba(255, 255, 255, 0.55);
+      font-style: italic;
     }
 
     input:focus {
-      background: rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.26);
+      box-shadow: 0 0 0 2px rgba(103, 232, 249, 0.4);
     }
 
     button {
@@ -98,50 +213,55 @@
       padding: 13px;
       border: none;
       border-radius: 12px;
-      font-size: 1rem;
+      font-size: 1.15rem;
       font-weight: 600;
+      font-family: 'Cormorant Garamond', serif;
       cursor: pointer;
-      margin-top: 8px;
+      margin-top: 10px;
       transition: 0.25s;
+      letter-spacing: 0.8px;
     }
 
     .btn-primary {
-      background: #ff4d6d;
-      color: white;
+      background: linear-gradient(135deg, #22d3ee, #67e8f9);
+      color: #0f172a;
     }
 
     .btn-primary:hover {
-      background: #ff2e55;
+      background: linear-gradient(135deg, #67e8f9, #a5f3fc);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(103, 232, 249, 0.35);
     }
 
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.18);
       color: white;
       border: 1px solid rgba(255, 255, 255, 0.3);
     }
 
     .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.28);
     }
 
     .link {
       text-align: center;
-      margin-top: 18px;
-      font-size: 0.9rem;
+      margin-top: 22px;
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
     }
 
     .link a {
-      color: #ff8fa3;
+      color: #67e8f9;
       text-decoration: none;
       font-weight: 600;
       cursor: pointer;
+      letter-spacing: 0.5px;
     }
 
     .link a:hover {
       text-decoration: underline;
     }
 
-    /* Section hide/show */
     .section {
       display: none;
     }
@@ -150,36 +270,38 @@
       display: block;
     }
 
-    /* Dashboard */
     .biodata-card {
       background: rgba(255, 255, 255, 0.1);
       border-radius: 14px;
-      padding: 18px;
+      padding: 20px;
       margin-bottom: 20px;
     }
 
     .biodata-card p {
-      margin: 8px 0;
-      font-size: 0.98rem;
+      margin: 10px 0;
+      font-size: 1.15rem;
+      letter-spacing: 0.3px;
     }
 
     .biodata-card strong {
-      color: #ff8fa3;
+      color: #00ffff;
+      font-weight: 600;
     }
 
-    /* Ganjil Genap */
-    .ganjil-genap {
-      margin-top: 10px;
+    .ganjil-genap h2 {
+      font-size: 1.4rem !important;
+      margin-bottom: 14px !important;
     }
 
     .result {
       margin-top: 15px;
-      padding: 12px;
+      padding: 13px;
       border-radius: 10px;
       text-align: center;
       font-weight: 600;
-      font-size: 1.1rem;
+      font-size: 1.2rem;
       display: none;
+      letter-spacing: 0.4px;
     }
 
     .result.show {
@@ -188,7 +310,7 @@
 
     .ganjil {
       background: rgba(255, 77, 109, 0.3);
-      border: 1px solid #ff4d6d;
+      border: 1px solid #00fff2;
     }
 
     .genap {
@@ -197,25 +319,121 @@
     }
 
     .logout-btn {
-      margin-top: 20px;
+      margin-top: 22px;
       background: rgba(255, 255, 255, 0.15);
     }
 
+    /* Music Control */
     .music-control {
       position: fixed;
-      bottom: 20px;
+      bottom: 90px;
       right: 20px;
       z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
     .music-control button {
       width: auto;
       padding: 10px 18px;
       border-radius: 50px;
-      background: rgba(0, 0, 0, 0.5);
+      background: rgba(0, 0, 0, 0.55);
       color: white;
       border: 1px solid rgba(255, 255, 255, 0.3);
-      font-size: 0.9rem;
+      font-size: 1rem;
+      margin-top: 0;
+      letter-spacing: 0.5px;
+    }
+
+    .disc-wrapper {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    .disc {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 50%;
+      animation: spin 4s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .disc-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 14px;
+      height: 14px;
+      background: #111;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Copyright */
+    .copyright {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 12px 16px;
+      z-index: 20;
+      text-align: center;
+    }
+
+    .copyright-content {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px 22px;
+      font-size: 1rem;
+      color: #cbd5e1;
+      letter-spacing: 0.3px;
+    }
+
+    .copyright-content span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .copyright-content strong {
+      color: #67e8f9;
+      font-weight: 600;
+    }
+
+    .copyright-year {
+      width: 100%;
+      margin-top: 5px;
+      font-size: 0.95rem;
+      color: #94a3b8;
+      letter-spacing: 0.5px;
+    }
+
+    @media (max-width: 560px) {
+      .flower { display: none; }
+      h1 { font-size: 2.1rem; }
     }
   </style>
 </head>
@@ -223,23 +441,63 @@
 
   <!-- Video Background -->
   <video autoplay muted loop playsinline id="bg-video">
-    <source src="Video.mp4" type="video/mp4">
+    <source src="blue.mp4" type="video/mp4">
   </video>
   <div class="overlay"></div>
 
-  <!-- Tombol Musik -->
+  <!-- Sparkles -->
+  <div class="sparkle" style="top: 12%; left: 15%; animation-delay: 0s;"></div>
+  <div class="sparkle" style="top: 25%; left: 80%; animation-delay: 0.6s;"></div>
+  <div class="sparkle" style="top: 40%; left: 8%; animation-delay: 1.2s;"></div>
+  <div class="sparkle" style="top: 55%; left: 88%; animation-delay: 0.3s;"></div>
+  <div class="sparkle" style="top: 70%; left: 20%; animation-delay: 1.8s;"></div>
+  <div class="sparkle" style="top: 18%; left: 55%; animation-delay: 0.9s;"></div>
+  <div class="sparkle" style="top: 82%; left: 70%; animation-delay: 1.5s;"></div>
+  <div class="sparkle" style="top: 35%; left: 40%; animation-delay: 2.1s;"></div>
+  <div class="sparkle" style="top: 60%; left: 50%; animation-delay: 0.4s;"></div>
+  <div class="sparkle" style="top: 8%; left: 75%; animation-delay: 1.1s;"></div>
+
+  <!-- Music Control -->
   <div class="music-control">
-    <button id="music-btn">▶ Musik</button>
+    <div class="disc-wrapper">
+      <img src="jakarta hari ini.jpg" alt="Disc Cover" class="disc" id="disc">
+      <div class="disc-center"></div>
+    </div>
+    <button id="music-btn">⏸ Musik</button>
   </div>
 
-  <audio id="bg-music" loop>
-    <source src="Background.mp3" type="audio/mpeg">
+  <audio id="bg-music" loop autoplay>
+    <source src="jakarta.mp3" type="audio/mpeg">
   </audio>
 
-  <!-- ==================== HALAMAN UTAMA ==================== -->
+  <!-- Container -->
   <div class="container">
 
-    <!-- ===== SIGN IN ===== -->
+    <!-- Bunga sisi kiri & kanan -->
+    <div class="flower f1">💐</div>
+    <div class="flower f2">❀</div>
+    <div class="flower f3">❁</div>
+    <div class="flower f4">✿</div>
+    <div class="flower f5">💐</div>
+    <div class="flower f6">❁</div>
+    <div class="flower f7">✦</div>
+    <div class="flower f8">✦</div>
+
+    <!-- Bunga menggelantung ATAS -->
+    <div class="flower top1">✿</div>
+    <div class="flower top2">❀</div>
+    <div class="flower top3">❁</div>
+    <div class="flower top4">✿</div>
+    <div class="flower top5">✦</div>
+
+    <!-- Bunga menggelantung BAWAH -->
+    <div class="flower bot1">❀</div>
+    <div class="flower bot2">✿</div>
+    <div class="flower bot3">❁</div>
+    <div class="flower bot4">❀</div>
+    <div class="flower bot5">✦</div>
+
+    <!-- SIGN IN -->
     <div id="signin" class="section active">
       <h1>Sign In</h1>
       <form id="signin-form">
@@ -258,7 +516,7 @@
       </div>
     </div>
 
-    <!-- ===== SIGN UP ===== -->
+    <!-- SIGN UP -->
     <div id="signup" class="section">
       <h1>Sign Up</h1>
       <form id="signup-form">
@@ -285,17 +543,14 @@
       </div>
     </div>
 
-    <!-- ===== DASHBOARD (setelah login) ===== -->
+    <!-- DASHBOARD -->
     <div id="dashboard" class="section">
       <h2>Biodata Diri</h2>
       
-      <div class="biodata-card" id="biodata">
-        <!-- diisi lewat JS -->
-      </div>
+      <div class="biodata-card" id="biodata"></div>
 
-      <!-- Fitur Ganjil Genap -->
       <div class="ganjil-genap">
-        <h2 style="font-size: 1.3rem; margin-bottom: 12px;">Cek Ganjil / Genap</h2>
+        <h2>Cek Ganjil / Genap</h2>
         <div class="form-group">
           <input type="number" id="angka" placeholder="Masukkan angka...">
         </div>
@@ -308,68 +563,84 @@
 
   </div>
 
+  <!-- Copyright -->
+  <footer class="copyright">
+    <div class="copyright-content">
+      <span><strong>Nama:</strong> Ghani Zainudin Zidane</span>
+      <span><strong>NIM:</strong> 261091900002</span>
+      <span><strong>Prodi:</strong> Sistem Komputer</span>
+      <span><strong>Kampus:</strong> Universitas Pamulang</span>
+      <div class="copyright-year">© 2026 • All Rights Reserved</div>
+    </div>
+  </footer>
+
   <script>
-    // ========== AUDIO ==========
     const music = document.getElementById('bg-music');
     const musicBtn = document.getElementById('music-btn');
-    let isPlaying = false;
+    const disc = document.getElementById('disc');
+    let isPlaying = true;
+
+    function updateDisc(playing) {
+      if (playing) {
+        disc.style.animationPlayState = 'running';
+        musicBtn.textContent = '⏸ Musik';
+      } else {
+        disc.style.animationPlayState = 'paused';
+        musicBtn.textContent = '▶ Musik';
+      }
+    }
+
+    music.play().then(() => {
+      isPlaying = true;
+      updateDisc(true);
+    }).catch(() => {
+      isPlaying = false;
+      updateDisc(false);
+    });
 
     musicBtn.addEventListener('click', () => {
       if (isPlaying) {
         music.pause();
-        musicBtn.textContent = '▶ Musik';
+        isPlaying = false;
       } else {
         music.play();
-        musicBtn.textContent = '⏸ Musik';
+        isPlaying = true;
       }
-      isPlaying = !isPlaying;
+      updateDisc(isPlaying);
     });
 
-    // ========== NAVIGASI SECTION ==========
     function showSection(id) {
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
       document.getElementById(id).classList.add('active');
     }
 
-    // ========== SIGN UP ==========
     document.getElementById('signup-form').addEventListener('submit', function(e) {
       e.preventDefault();
-
       const nama = document.getElementById('signup-nama').value.trim();
       const email = document.getElementById('signup-email').value.trim().toLowerCase();
       const umur = document.getElementById('signup-umur').value;
       const password = document.getElementById('signup-password').value;
 
-      // Ambil data user yang sudah ada
       let users = JSON.parse(localStorage.getItem('users')) || [];
-
-      // Cek email sudah terdaftar?
       if (users.find(u => u.email === email)) {
         alert('Email sudah terdaftar! Silakan Sign In.');
         return;
       }
-
-      // Simpan user baru
       users.push({ nama, email, umur, password });
       localStorage.setItem('users', JSON.stringify(users));
-
       alert('Pendaftaran berhasil! Silakan Sign In.');
       showSection('signin');
       this.reset();
     });
 
-    // ========== SIGN IN ==========
     document.getElementById('signin-form').addEventListener('submit', function(e) {
       e.preventDefault();
-
       const email = document.getElementById('signin-email').value.trim().toLowerCase();
       const password = document.getElementById('signin-password').value;
-
       let users = JSON.parse(localStorage.getItem('users')) || [];
       const user = users.find(u => u.email === email && u.password === password);
 
       if (user) {
-        // Simpan session
         localStorage.setItem('currentUser', JSON.stringify(user));
         tampilkanDashboard(user);
         showSection('dashboard');
@@ -379,7 +650,6 @@
       }
     });
 
-    // ========== TAMPILKAN BIODATA ==========
     function tampilkanDashboard(user) {
       document.getElementById('biodata').innerHTML = `
         <p><strong>Nama:</strong> ${user.nama}</p>
@@ -388,19 +658,15 @@
       `;
     }
 
-    // ========== CEK GANJIL GENAP ==========
     function cekGanjilGenap() {
       const angka = document.getElementById('angka').value;
       const hasil = document.getElementById('hasil');
-
       if (angka === '' || isNaN(angka)) {
         alert('Masukkan angka yang valid!');
         return;
       }
-
       const num = parseInt(angka);
       hasil.classList.remove('ganjil', 'genap', 'show');
-
       if (num % 2 === 0) {
         hasil.textContent = `${num} adalah bilangan GENAP`;
         hasil.classList.add('genap', 'show');
@@ -410,7 +676,6 @@
       }
     }
 
-    // ========== LOGOUT ==========
     function logout() {
       localStorage.removeItem('currentUser');
       showSection('signin');
@@ -418,7 +683,6 @@
       document.getElementById('angka').value = '';
     }
 
-    // ========== CEK SESSION SAAT REFRESH ==========
     window.onload = function() {
       const currentUser = JSON.parse(localStorage.getItem('currentUser'));
       if (currentUser) {
